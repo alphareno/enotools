@@ -16,10 +16,10 @@ Sumber rencana: `docs/production-plan.md`. Update file ini setelah tiap task.
 ### Fase 1: Fondasi keamanan dan test
 | ID | Tugas | Status |
 |----|-------|--------|
-| F1 | Bump patch next dan transitif (`npm audit fix`) | todo |
-| F2 | Setup Vitest + script `test` | todo (butuh approval dependency) |
+| F1 | Bump patch next dan transitif (`npm audit fix`) | done |
+| F2 | Setup Vitest + script `test` | todo (dependency disetujui) |
 | F3 | Test XSS JWT, lalu escape HTML | todo |
-| F4 | Test XSS Markdown, lalu sanitize | todo (butuh approval dependency) |
+| F4 | Test XSS Markdown, lalu sanitize | todo (dependency disetujui) |
 | F5 | Unit test logic murni, coverage >= 70% | todo |
 
 ### Fase 2: CI
