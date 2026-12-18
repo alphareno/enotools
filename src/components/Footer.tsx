@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Wrench, Heart } from "lucide-react";
+import Image from "next/image";
+import { Heart } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,9 +10,7 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
-                <Wrench className="h-4 w-4" />
-              </div>
+              <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8" />
               <span className="text-lg font-bold">
                 <span className="gradient-text">Eno</span>Tools
               </span>

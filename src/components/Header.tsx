@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Search, Moon, Sun, Menu, X, Wrench } from "lucide-react";
+import { Search, Moon, Sun, Menu, X } from "lucide-react";
 import { SearchModal } from "./SearchModal";
 
 export function Header() {
@@ -53,9 +54,7 @@ export function Header() {
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/25 group-hover:shadow-brand-500/40 transition-shadow">
-                <Wrench className="h-5 w-5" />
-              </div>
+              <Image src="/logo.png" alt="" width={36} height={36} priority className="h-9 w-9" />
               <span className="text-xl font-bold tracking-tight">
                 <span className="gradient-text">Eno</span>
                 <span className="text-surface-700 dark:text-surface-200">

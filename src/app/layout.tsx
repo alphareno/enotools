@@ -36,7 +36,7 @@ export const metadata: Metadata = {
       "A modern collection of free, fast, and beautiful online utilities for developers, designers, students, and office workers.",
     images: [
       {
-        url: "/og.svg",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "EnoTools",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: "EnoTools — All-in-One Developer & Productivity Toolkit",
     description:
       "A modern collection of free, fast, and beautiful online utilities.",
-    images: ["/og.svg"],
+    images: ["/og.png"],
   },
   robots: {
     index: true,

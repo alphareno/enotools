@@ -2,7 +2,7 @@
 
 > A modern, all-in-one utility platform for developers, designers, students, and office workers. Free, fast, and privacy-first — everything runs locally in your browser.
 
-![EnoTools](public/og.svg)
+![EnoTools](public/og.png)
 
 ## Features
 
