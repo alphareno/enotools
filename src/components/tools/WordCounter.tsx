@@ -119,6 +119,7 @@ export default function WordCounter() {
 
       <div>
         <textarea
+          aria-label="Text to analyze"
           className="input-field w-full h-64 text-sm resize-y"
           value={text}
           onChange={(e) => setText(e.target.value)}

@@ -129,12 +129,13 @@ export default function UrlEncoderDecoder() {
             </h2>
             <button
               onClick={clear}
-              className="text-xs text-surface-500 hover:text-surface-700 dark:hover:text-surface-300 transition-colors"
+              className="text-xs text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300 transition-colors"
             >
               Clear
             </button>
           </div>
           <textarea
+            aria-label="Input text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={
@@ -158,6 +159,7 @@ export default function UrlEncoderDecoder() {
             <CopyButton text={output} />
           </div>
           <textarea
+            aria-label="Output text"
             value={output}
             readOnly
             placeholder="Result will appear here..."

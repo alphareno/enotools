@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight } from "lucide-react";
+import { trapTab } from "@/lib/focus-trap";
 import { searchTools, type Tool } from "@/lib/tools";
 
 interface SearchModalProps {
@@ -15,6 +16,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   const [results, setResults] = useState<Tool[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -22,7 +24,9 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       setQuery("");
       setResults([]);
       setSelectedIndex(0);
+      const previous = document.activeElement as HTMLElement | null;
       setTimeout(() => inputRef.current?.focus(), 100);
+      return () => previous?.focus();
     }
   }, [open]);
 
@@ -40,6 +44,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     onClose();
   };
 
+  const handleDialogKeyDown = (e: React.KeyboardEvent) => {
+    if (dialogRef.current) trapTab(e, dialogRef.current);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -55,7 +63,14 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] animate-fade-in">
+    <div
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search tools"
+      onKeyDown={handleDialogKeyDown}
+      className="fixed inset-0 z-[100] animate-fade-in"
+    >
       <div
         className="absolute inset-0 bg-surface-900/50 dark:bg-surface-950/80 backdrop-blur-sm"
         onClick={onClose}
@@ -67,6 +82,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             <input
               ref={inputRef}
               type="text"
+              aria-label="Search tools"
               placeholder="Search tools..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -75,6 +91,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             />
             <button
               onClick={onClose}
+              aria-label="Close search"
               className="rounded-lg p-1 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
             >
               <X className="h-4 w-4 text-surface-400" />

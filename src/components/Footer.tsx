@@ -23,9 +23,9 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
+            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
               Quick Links
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               <li>
                 <Link
@@ -48,9 +48,9 @@ export function Footer() {
 
           {/* Popular Tools */}
           <div>
-            <h3 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
+            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
               Popular Tools
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               <li>
                 <Link
@@ -89,9 +89,9 @@ export function Footer() {
 
           {/* Categories */}
           <div>
-            <h3 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
+            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
               Categories
-            </h3>
+            </h2>
             <ul className="space-y-2.5">
               <li>
                 <Link

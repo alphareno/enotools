@@ -101,6 +101,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setSearchOpen(true)}
+                aria-label="Search tools"
                 className="flex items-center gap-2 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 px-3 py-2 text-sm text-surface-500 hover:border-surface-300 dark:hover:border-surface-600 transition-colors"
               >
                 <Search className="h-4 w-4" />
@@ -124,6 +125,8 @@ export function Header() {
 
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
                 className="md:hidden rounded-xl p-2.5 text-surface-500 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
               >
                 {mobileMenuOpen ? (
