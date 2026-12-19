@@ -1,0 +1,26 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  image: node:22
+  interruptible: true
+  timeout: 15 minutes
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+
+verify:
+  variables:
+    NEXT_TELEMETRY_DISABLED: "1"
+  script:
+    - npm ci --ignore-scripts --cache .npm --prefer-offline
+    - npm run lint
+    - npx tsc --noEmit
+    - npm test
+    - npm run build
+    - npm audit --omit=dev --audit-level=high
