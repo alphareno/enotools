@@ -3,6 +3,8 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { ArrowLeftRight, Upload, FileText } from "lucide-react";
+import { encodeBase64, decodeBase64 } from "@/lib/base64";
+import { fileTooLargeMessage } from "@/lib/limits";
 
 export default function Base64Tool() {
   const [input, setInput] = useState("");
@@ -10,37 +12,8 @@ export default function Base64Tool() {
   const [direction, setDirection] = useState<"encode" | "decode">("encode");
   const [urlSafe, setUrlSafe] = useState(false);
   const [error, setError] = useState("");
+  const [uploadError, setUploadError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const encodeBase64 = (str: string, safe: boolean): string => {
-    const encoder = new TextEncoder();
-    const bytes = encoder.encode(str);
-    let binary = "";
-    for (let i = 0; i < bytes.length; i++) {
-      binary += String.fromCharCode(bytes[i]);
-    }
-    let result = btoa(binary);
-    if (safe) {
-      result = result.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-    return result;
-  };
-
-  const decodeBase64 = (str: string, safe: boolean): string => {
-    let b64 = str;
-    if (safe) {
-      b64 = b64.replace(/-/g, "+").replace(/_/g, "/");
-      const pad = b64.length % 4;
-      if (pad) b64 += "=".repeat(4 - pad);
-    }
-    const binary = atob(b64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    const decoder = new TextDecoder();
-    return decoder.decode(bytes);
-  };
 
   const process = useCallback(() => {
     if (!input) {
@@ -71,6 +44,13 @@ export default function Base64Tool() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const tooLarge = fileTooLargeMessage(file);
+    setUploadError(tooLarge ?? "");
+    if (tooLarge) {
+      e.target.value = "";
+      return;
+    }
 
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -162,6 +142,11 @@ export default function Base64Tool() {
               File to Base64
             </button>
           </div>
+          {uploadError && (
+            <p role="alert" className="w-full text-sm text-red-600 dark:text-red-400">
+              {uploadError}
+            </p>
+          )}
         </div>
 
         {urlSafe && (
@@ -180,7 +165,7 @@ export default function Base64Tool() {
             </h2>
             <button
               onClick={clear}
-              className="text-xs text-surface-500 hover:text-surface-700 dark:hover:text-surface-300 transition-colors"
+              className="text-xs text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300 transition-colors"
             >
               Clear
             </button>

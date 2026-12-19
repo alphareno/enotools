@@ -1,17 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-
-type Separator = "-" | "_" | ".";
-
-interface SlugOptions {
-  separator: Separator;
-  lowercase: boolean;
-  removeSpecial: boolean;
-  removeNumbers: boolean;
-  trimWhitespace: boolean;
-  maxLength: number;
-}
+import { generateSlug, type Separator, type SlugOptions } from "@/lib/slug";
 
 const EXAMPLES = [
   { input: "Hello World! This is a Test", expected: "hello-world-this-is-a-test" },
@@ -19,38 +9,6 @@ const EXAMPLES = [
   { input: "Special Characters: @#$%^&*", expected: "special-characters" },
   { input: "  Leading and Trailing Spaces  ", expected: "leading-and-trailing-spaces" },
 ];
-
-function generateSlug(text: string, options: SlugOptions): string {
-  let slug = text;
-
-  if (options.trimWhitespace) {
-    slug = slug.trim();
-  }
-
-  if (options.lowercase) {
-    slug = slug.toLowerCase();
-  }
-
-  if (options.removeSpecial) {
-    slug = slug.replace(/[^\w\s-]/g, "");
-  }
-
-  if (options.removeNumbers) {
-    slug = slug.replace(/\d+/g, "");
-  }
-
-  slug = slug
-    .replace(/\s+/g, options.separator)
-    .replace(new RegExp(`[${options.separator}]+`, "g"), options.separator)
-    .replace(new RegExp(`^${options.separator}|${options.separator}$`, "g"), "");
-
-  if (options.maxLength > 0) {
-    slug = slug.substring(0, options.maxLength);
-    slug = slug.replace(new RegExp(`${options.separator}$`), "");
-  }
-
-  return slug;
-}
 
 export default function SlugGenerator() {
   const [input, setInput] = useState("");

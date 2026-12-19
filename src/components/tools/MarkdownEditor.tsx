@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
-import { marked } from "marked";
+import { renderMarkdown } from "@/lib/markdown";
 
 type ViewMode = "split" | "editor" | "preview";
 
@@ -30,7 +30,7 @@ export default function MarkdownEditor() {
 
   const html = useMemo(() => {
     try {
-      return marked.parse(markdown, { async: false }) as string;
+      return renderMarkdown(markdown);
     } catch {
       return "<p>Error parsing markdown</p>";
     }
@@ -169,13 +169,14 @@ ${html}
               {Array.from({ length: lineCount }, (_, i) => (
                 <div
                   key={i}
-                  className="text-xs text-surface-400 dark:text-surface-500 leading-6 font-mono"
+                  className="text-xs text-surface-400 leading-6 font-mono"
                 >
                   {i + 1}
                 </div>
               ))}
             </div>
             <textarea
+              aria-label="Markdown source"
               ref={editorRef}
               className="flex-1 p-3 font-mono text-sm leading-6 bg-transparent resize-none outline-none w-full h-[500px] text-surface-900 dark:text-surface-100"
               value={markdown}

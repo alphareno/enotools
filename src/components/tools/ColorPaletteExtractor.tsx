@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { fileTooLargeMessage } from "@/lib/limits";
 import { CopyButton } from "@/components/CopyButton";
 
 interface ExtractedColor {
@@ -153,6 +154,7 @@ function extractColors(imageData: ImageData, k: number = 8): ExtractedColor[] {
 
 export default function ColorPaletteExtractor() {
   const [image, setImage] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState("");
   const [colors, setColors] = useState<ExtractedColor[]>([]);
   const [numColors, setNumColors] = useState(6);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
@@ -162,6 +164,10 @@ export default function ColorPaletteExtractor() {
 
   const processImage = useCallback(
     (file: File) => {
+      const tooLarge = fileTooLargeMessage(file);
+      setUploadError(tooLarge ?? "");
+      if (tooLarge) return;
+
       const reader = new FileReader();
       reader.onload = (e) => {
         const dataUrl = e.target?.result as string;
@@ -309,6 +315,11 @@ export default function ColorPaletteExtractor() {
             onChange={handleFileChange}
             className="hidden"
           />
+          {uploadError && (
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+              {uploadError}
+            </p>
+          )}
 
           <div className="flex items-center gap-3">
             <label className="text-sm text-surface-600 dark:text-surface-300">

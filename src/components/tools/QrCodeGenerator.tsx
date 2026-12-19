@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import QRCode from "qrcode";
 import { CopyButton } from "@/components/CopyButton";
+import { fileTooLargeMessage } from "@/lib/limits";
 import { Download, ImageIcon } from "lucide-react";
 
 export default function QrCodeGenerator() {
@@ -12,6 +13,7 @@ export default function QrCodeGenerator() {
   const [size, setSize] = useState(256);
   const [errorLevel, setErrorLevel] = useState<"L" | "M" | "Q" | "H">("M");
   const [dataUrl, setDataUrl] = useState("");
+  const [uploadError, setUploadError] = useState("");
   const [svgString, setSvgString] = useState("");
   const [logoDataUrl, setLogoDataUrl] = useState<string | null>(null);
   const [logoSize, setLogoSize] = useState(20);
@@ -89,6 +91,12 @@ export default function QrCodeGenerator() {
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const tooLarge = fileTooLargeMessage(file);
+    setUploadError(tooLarge ?? "");
+    if (tooLarge) {
+      e.target.value = "";
+      return;
+    }
     const reader = new FileReader();
     reader.onload = (ev) => {
       setLogoDataUrl(ev.target?.result as string);
@@ -256,6 +264,11 @@ export default function QrCodeGenerator() {
               <ImageIcon className="h-4 w-4" />
               {logoDataUrl ? "Change Logo" : "Upload Logo"}
             </button>
+            {uploadError && (
+              <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+                {uploadError}
+              </p>
+            )}
           </div>
           {logoDataUrl && (
             <div className="space-y-3">
