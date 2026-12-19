@@ -52,24 +52,25 @@
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) with custom design system
 - **Icons:** [Lucide React](https://lucide.dev/)
-- **Libraries:** qrcode, diff, marked, highlight.js
+- **Libraries:** qrcode, diff, marked, highlight.js, DOMPurify
+- **Test:** Vitest (unit test untuk `src/lib`)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18.17 or later
-- npm, yarn, or pnpm
+- Node.js 20.9 or later
+- npm
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/enotools.git
+git clone https://gitlab.com/youralphatrial/01-enotools.git enotools
 cd enotools
 
 # Install dependencies
-npm install
+npm ci
 
 # Start development server
 npm run dev
@@ -83,6 +84,24 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 npm run build
 npm start
 ```
+
+### Scripts
+
+| Script | Fungsi |
+|--------|--------|
+| `npm run dev` | Dev server |
+| `npm run lint` | ESLint |
+| `npm test` | Unit test (Vitest) |
+| `npm run test:coverage` | Unit test + coverage `src/lib` |
+| `npx tsc --noEmit` | Type check |
+
+## Quality and Security
+
+- **CI:** GitLab pipeline (`.gitlab-ci.yml`) menjalankan `npm ci`, lint, `tsc`, test, build, dan `npm audit --omit=dev --audit-level=high` di tiap merge request dan di `master`.
+- **Test:** logic murni (hash, base64, slug, case, unit, timestamp, JWT, Markdown sanitizer, security headers) ada di `src/lib` dan dites. Coverage `src/lib` sekitar 90%.
+- **XSS:** output JWT di-escape, preview Markdown disanitasi dengan DOMPurify.
+- **Headers:** CSP (masih Report-Only), HSTS, `X-Frame-Options`, `Permissions-Policy`, dan lainnya di `src/lib/security-headers.ts`. Header ini butuh server Node (`next start` atau Vercel), bukan static export.
+- **Review keamanan:** lihat [docs/security-review.md](docs/security-review.md).
 
 ## Project Structure
 
@@ -122,25 +141,19 @@ src/
 
 ### Vercel (Recommended)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/your-org/enotools)
+1. Import the repository in [Vercel](https://vercel.com)
+2. Vercel auto-detects Next.js and deploys with zero configuration
+3. Tidak ada environment variable yang wajib
 
-1. Push your code to GitHub
-2. Import the project in [Vercel](https://vercel.com)
-3. Vercel auto-detects Next.js and deploys with zero configuration
+Status deploy dan langkah rilis/rollback ada di [docs/runbook.md](docs/runbook.md).
 
 ### Other Platforms
 
-```bash
-# Build static export
-npm run build
-
-# The output is in the `out/` directory
-# Deploy to any static hosting (Netlify, Cloudflare Pages, etc.)
-```
+Jalankan `npm run build` lalu `npm start` di host yang mendukung Node.js 20.9+. Static export tidak didukung karena security headers dipasang lewat `next.config.ts`.
 
 ## Screenshots
 
-> Coming soon — screenshots of the homepage, tool pages, and dark mode.
+Screenshot menyusul setelah ada deploy publik (lihat D1 di [docs/progress.md](docs/progress.md)).
 
 ## Roadmap
 
@@ -168,7 +181,9 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 1. Create a new component in `src/components/tools/`
 2. Add the tool definition to `src/lib/tools.ts`
 3. Register the component in `src/components/ToolRenderer.tsx`
-4. The tool automatically appears on the homepage and in search
+4. Put pure logic in `src/lib/` with a `*.test.ts` file
+5. Run `npm run lint`, `npx tsc --noEmit`, and `npm test`
+6. The tool automatically appears on the homepage, in search, and in the sitemap
 
 ## License
 
