@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
+import { themeScript } from "@/lib/theme-script";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://enotools.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "EnoTools — All-in-One Developer & Productivity Toolkit",
     template: "%s | EnoTools",
@@ -64,6 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
