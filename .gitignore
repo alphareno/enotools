@@ -46,3 +46,8 @@ node_modules/
 venv/
 __pycache__/
 
+
+# ci
+/.npm/
+/.playwright-mcp/
+/.vitest/
