@@ -40,6 +40,12 @@ describe("securityHeaders", () => {
     expect(csp).toContain("connect-src 'self'");
   });
 
+  it("loads fonts and styles from self only", () => {
+    const csp = get(prod, "Content-Security-Policy-Report-Only")!;
+    expect(csp).toMatch(/font-src 'self'(;|$)/);
+    expect(csp).not.toMatch(/https:\/\/fonts\./);
+  });
+
   it("allows unsafe-eval only in development", () => {
     const dev = get(securityHeaders(true), "Content-Security-Policy-Report-Only")!;
     const csp = get(prod, "Content-Security-Policy-Report-Only")!;
