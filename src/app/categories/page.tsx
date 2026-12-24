@@ -1,48 +1,49 @@
 import Link from "next/link";
-import { categories, categoryOrder, getToolsByCategory } from "@/lib/tools";
 import type { Metadata } from "next";
+import { categories, categoryOrder, getToolsByCategory } from "@/lib/tools";
+import { Icon } from "@/components/icons";
+import { PageHead } from "@/components/PageHead";
 
 export const metadata: Metadata = {
   title: "Categories",
-  description: "Browse all tool categories in EnoTools",
+  description: "Browse EnoTools by purpose: encoding, text, developer, CSS, and math tools.",
 };
 
 export default function CategoriesPage() {
+  const list = categoryOrder
+    .map((id) => ({ cat: categories.find((c) => c.id === id), tools: getToolsByCategory(id) }))
+    .filter((x) => x.cat && x.tools.length > 0);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center mb-12">
-        <h1 className="section-title">Tool Categories</h1>
-        <p className="mt-3 text-surface-500 dark:text-surface-400 max-w-2xl mx-auto">
-          Browse tools organized by purpose. Find exactly what you need.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {categoryOrder.map((catId) => {
-          const cat = categories.find((c) => c.id === catId);
-          if (!cat) return null;
-          const catTools = getToolsByCategory(catId);
-          if (catTools.length === 0) return null;
-
-          return (
+    <div className="grid gap-3.5">
+      <PageHead tag="Categories" title="Pick a shelf" description="Tools grouped by what you are trying to do." />
+      <section className="panel tagged px-3 pb-[18px] pt-8 md:px-[18px]" aria-label="All categories">
+        <span className="tag">Shelves</span>
+        <span className="meta">{list.length} categories</span>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map(({ cat, tools }, i) => (
             <Link
-              key={catId}
-              href={`/category/${catId}`}
-              className="group rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6 transition-all hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-lg hover:shadow-brand-500/10 hover:-translate-y-0.5"
+              key={cat!.id}
+              href={`/category/${cat!.id}`}
+              className="slot min-h-[180px]"
+              style={{ "--i": i } as React.CSSProperties}
             >
-              <h2 className="text-lg font-bold text-surface-900 dark:text-surface-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                {cat.name}
-              </h2>
-              <p className="mt-2 text-sm text-surface-500 dark:text-surface-400">
-                {cat.description}
-              </p>
-              <p className="mt-4 text-sm font-medium text-brand-600 dark:text-brand-400">
-                {catTools.length} tool{catTools.length !== 1 ? "s" : ""} →
-              </p>
+              <span className="sock h-16 w-16 font-display text-4xl font-black">
+                {String(tools.length).padStart(2, "0")}
+              </span>
+              <div>
+                <h2 className="font-display text-[22px] font-extrabold uppercase leading-[1.05] tracking-[0.05em]">
+                  {cat!.name}
+                </h2>
+                <p className="mt-1.5 text-[15px] leading-[1.3] text-[color:var(--muted)]">{cat!.description}</p>
+              </div>
+              <span className="open" aria-hidden="true">
+                OPEN <Icon name="arrow" />
+              </span>
             </Link>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

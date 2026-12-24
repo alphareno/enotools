@@ -7,7 +7,8 @@ import MarkdownEditor from "./tools/MarkdownEditor";
 import UrlEncoderDecoder from "./tools/UrlEncoderDecoder";
 import WordCounter from "./tools/WordCounter";
 import HtmlEntities from "./tools/HtmlEntities";
-import { Header } from "./Header";
+import { Dock } from "./Dock";
+import { Topbar } from "./Topbar";
 import { SearchModal } from "./SearchModal";
 
 vi.mock("next/navigation", () => ({
@@ -88,9 +89,14 @@ describe("trapTab", () => {
   });
 });
 
-describe("Header", () => {
+describe("Dock and Topbar", () => {
   it("gives every button an accessible name", () => {
-    const html = renderToString(<Header />);
+    const html = renderToString(
+      <>
+        <Dock />
+        <Topbar />
+      </>,
+    );
     const buttons = html.match(/<button\b[^>]*>[\s\S]*?<\/button>/g) ?? [];
     expect(buttons.length).toBeGreaterThan(0);
     for (const b of buttons) {

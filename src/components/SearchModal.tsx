@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Search, X, ArrowRight } from "lucide-react";
+import { Icon } from "./icons";
 import { trapTab } from "@/lib/focus-trap";
 import { searchTools, type Tool } from "@/lib/tools";
 
@@ -71,88 +71,75 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       onKeyDown={handleDialogKeyDown}
       className="fixed inset-0 z-[100] animate-fade-in"
     >
-      <div
-        className="absolute inset-0 bg-surface-900/50 dark:bg-surface-950/80 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <div className="relative mx-auto mt-[15vh] max-w-lg px-4">
-        <div className="overflow-hidden rounded-2xl bg-white dark:bg-surface-900 shadow-2xl border border-surface-200 dark:border-surface-700 animate-scale-in">
-          <div className="flex items-center gap-3 border-b border-surface-200 dark:border-surface-700 px-4 py-3">
-            <Search className="h-5 w-5 text-surface-400" />
-            <input
-              ref={inputRef}
-              type="text"
-              aria-label="Search tools"
-              placeholder="Search tools..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="flex-1 bg-transparent text-sm outline-none placeholder:text-surface-400"
-            />
+      <div className="absolute inset-0 bg-black/70" onClick={onClose} />
+      <div className="relative mx-auto mt-[12vh] max-w-xl px-4">
+        <div className="panel tagged animate-scale-in">
+          <h2 className="tag">Search</h2>
+          <div className="flex items-center gap-3 px-4 pb-3 pt-4">
+            <div className="search-trigger cursor-text">
+              <Icon name="search" className="text-[22px]" />
+              <input
+                ref={inputRef}
+                type="text"
+                aria-label="Search tools"
+                placeholder="Type a tool name"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={handleKeyDown}
+                className="flex-1 bg-transparent text-lg outline-none placeholder:text-[color:var(--muted)]"
+              />
+            </div>
             <button
+              type="button"
               onClick={onClose}
               aria-label="Close search"
-              className="rounded-lg p-1 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
+              className="btn-secondary h-[52px] px-3"
             >
-              <X className="h-4 w-4 text-surface-400" />
+              <Icon name="back" className="text-xl" />
             </button>
           </div>
 
-          <div className="max-h-80 overflow-y-auto p-2">
+          <div className="max-h-[22rem] space-y-2 overflow-y-auto px-4 pb-4">
             {query.length === 0 && (
-              <p className="px-3 py-8 text-center text-sm text-surface-400">
-                Type to search for tools...
+              <p className="px-1 py-6 text-center text-[color:var(--muted)]">
+                Start typing to find a tool.
               </p>
             )}
             {query.length > 0 && results.length === 0 && (
-              <p className="px-3 py-8 text-center text-sm text-surface-400">
+              <p className="px-1 py-6 text-center text-[color:var(--muted)]">
                 No tools found for &quot;{query}&quot;
               </p>
             )}
             {results.map((tool, i) => (
               <button
                 key={tool.slug}
+                type="button"
                 onClick={() => handleSelect(tool)}
-                className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-left transition-colors ${
-                  i === selectedIndex
-                    ? "bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300"
-                    : "hover:bg-surface-50 dark:hover:bg-surface-800"
+                className={`grid w-full grid-cols-[48px_1fr_auto] items-center gap-3 rounded-xl border-[3px] bg-[color:var(--socket)] p-2 text-left transition-colors ${
+                  i === selectedIndex ? "border-[color:var(--accent)]" : "border-[color:var(--edge)]"
                 }`}
               >
-                <div>
-                  <p className="text-sm font-medium">{tool.name}</p>
-                  <p className="text-xs text-surface-500 dark:text-surface-400 mt-0.5">
-                    {tool.description}
-                  </p>
-                </div>
-                <ArrowRight
-                  className={`h-4 w-4 ${
-                    i === selectedIndex ? "text-brand-500" : "text-surface-300"
-                  }`}
+                <span className="sock h-12 w-12 text-2xl">
+                  <Icon name={tool.slug} />
+                </span>
+                <span>
+                  <span className="block font-display text-lg font-extrabold uppercase leading-tight tracking-[0.05em]">
+                    {tool.name}
+                  </span>
+                  <span className="block text-sm text-[color:var(--muted)]">{tool.description}</span>
+                </span>
+                <Icon
+                  name="arrow"
+                  className={`text-xl ${i === selectedIndex ? "text-[color:var(--accent)]" : "text-[color:var(--muted)]"}`}
                 />
               </button>
             ))}
           </div>
 
-          <div className="border-t border-surface-200 dark:border-surface-700 px-4 py-2.5 flex items-center gap-4 text-[11px] text-surface-400">
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-surface-200 dark:border-surface-600 px-1 py-0.5">
-                ↑↓
-              </kbd>
-              navigate
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-surface-200 dark:border-surface-600 px-1 py-0.5">
-                ↵
-              </kbd>
-              select
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="rounded border border-surface-200 dark:border-surface-600 px-1 py-0.5">
-                esc
-              </kbd>
-              close
-            </span>
+          <div className="flex items-center gap-4 border-t-2 border-[color:var(--bevel)] px-4 py-3 text-xs text-[color:var(--muted)]">
+            <span className="flex items-center gap-1.5"><kbd className="kbd">Up Down</kbd>navigate</span>
+            <span className="flex items-center gap-1.5"><kbd className="kbd">Enter</kbd>open</span>
+            <span className="flex items-center gap-1.5"><kbd className="kbd">Esc</kbd>close</span>
           </div>
         </div>
       </div>

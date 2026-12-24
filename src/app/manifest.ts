@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "EnoTools",
     short_name: "EnoTools",
-    description: "Free, fast, privacy-first online utilities for developers and everyone else.",
+    description: "Free online tools for developers and office work. Tools run in your browser.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

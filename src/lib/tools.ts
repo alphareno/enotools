@@ -93,3 +93,14 @@ export function searchTools(query: string): Tool[] {
 export function getToolBySlug(slug: string): Tool | undefined {
   return tools.find((t) => t.slug === slug);
 }
+
+export const categoryShort: Record<ToolCategory, string> = {
+  encoding: "Encode",
+  text: "Text",
+  developer: "Dev",
+  design: "Design",
+  math: "Math",
+  generator: "Gen",
+  css: "CSS",
+  image: "Image",
+};

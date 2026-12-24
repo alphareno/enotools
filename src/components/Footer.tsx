@@ -1,144 +1,60 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Heart } from "lucide-react";
+import { categories, categoryOrder, getFeaturedTools, getToolsByCategory } from "@/lib/tools";
+
+const linkClass = "text-[15px] text-[color:var(--muted)] hover:text-[color:var(--text)] transition-colors";
 
 export function Footer() {
+  const popular = getFeaturedTools().slice(0, 4);
+  const cats = categoryOrder
+    .map((id) => categories.find((c) => c.id === id))
+    .filter((c): c is (typeof categories)[number] => !!c && getToolsByCategory(c.id).length > 0);
+
   return (
-    <footer className="border-t border-surface-200 dark:border-surface-800 bg-surface-50 dark:bg-surface-900">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8" />
-              <span className="text-lg font-bold">
-                <span className="gradient-text">Eno</span>Tools
-              </span>
-            </Link>
-            <p className="text-sm text-surface-500 dark:text-surface-400 max-w-xs">
-              A modern collection of free, fast, and beautiful online utilities
-              for everyone.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
-              Quick Links
-            </h2>
-            <ul className="space-y-2.5">
-              <li>
-                <Link
-                  href="/tools"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  All Tools
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/categories"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  Categories
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Popular Tools */}
-          <div>
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
-              Popular Tools
-            </h2>
-            <ul className="space-y-2.5">
-              <li>
-                <Link
-                  href="/tools/qr-code-generator"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  QR Code Generator
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tools/json-formatter"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  JSON Formatter
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tools/regex-tester"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  Regex Tester
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/tools/base64"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  Base64 Encoder
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Categories */}
-          <div>
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
-              Categories
-            </h2>
-            <ul className="space-y-2.5">
-              <li>
-                <Link
-                  href="/category/encoding"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  Encoding & Decoding
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/category/developer"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  Developer Tools
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/category/text"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  Text Tools
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/category/css"
-                  className="text-sm text-surface-500 hover:text-brand-600 dark:text-surface-400 dark:hover:text-brand-400 transition-colors"
-                >
-                  CSS Tools
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="panel rounded-[18px] px-6 py-7">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Link href="/" className="mb-3 flex items-center gap-3">
+            <Image src="/logo.png" alt="" width={36} height={36} className="h-9 w-9" />
+            <span className="font-display text-2xl font-black uppercase tracking-[0.02em]">
+              Eno<span className="text-[color:var(--accent)]">Tools</span>
+            </span>
+          </Link>
+          <p className="max-w-xs text-[15px] text-[color:var(--muted)]">
+            Free tools for developers and office work. What you type stays in your tab.
+          </p>
         </div>
 
-        <div className="mt-10 pt-8 border-t border-surface-200 dark:border-surface-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-surface-500 dark:text-surface-400">
-            © {new Date().getFullYear()} EnoTools. All tools run locally in your
-            browser.
-          </p>
-          <p className="text-sm text-surface-500 dark:text-surface-400 flex items-center gap-1">
-            Built with <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" /> using Next.js
-          </p>
+        <div>
+          <h2 className="mb-3 font-display text-lg font-extrabold uppercase tracking-[0.08em]">Popular</h2>
+          <ul className="space-y-2">
+            {popular.map((t) => (
+              <li key={t.slug}>
+                <Link href={`/tools/${t.slug}`} className={linkClass}>
+                  {t.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="mb-3 font-display text-lg font-extrabold uppercase tracking-[0.08em]">Categories</h2>
+          <ul className="space-y-2">
+            {cats.map((c) => (
+              <li key={c.id}>
+                <Link href={`/category/${c.id}`} className={linkClass}>
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <p className="mt-7 border-t-2 border-[color:var(--bevel)] pt-5 text-sm text-[color:var(--muted)]">
+        &copy; {new Date().getFullYear()} EnoTools. Tools run in your browser and do not upload your input.
+      </p>
     </footer>
   );
 }

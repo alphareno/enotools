@@ -20,7 +20,7 @@ export default function ErrorPage({
           This tool hit an unexpected error. Your input stays in your browser and was not sent anywhere.
         </p>
         {error.digest && (
-          <p className="mt-2 text-xs text-surface-400">Reference: {error.digest}</p>
+          <p className="mt-2 text-xs text-surface-500 dark:text-surface-400">Reference: {error.digest}</p>
         )}
         <div className="mt-8 flex items-center justify-center gap-3">
           <button type="button" onClick={reset} className="btn-primary">

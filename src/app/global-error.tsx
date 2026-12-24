@@ -17,7 +17,7 @@ export default function GlobalError({
             <h1 className="text-2xl font-bold">Something went wrong</h1>
             <p className="mt-2 text-surface-500">EnoTools hit an unexpected error.</p>
             {error.digest && (
-              <p className="mt-2 text-xs text-surface-400">Reference: {error.digest}</p>
+              <p className="mt-2 text-xs text-surface-500 dark:text-surface-400">Reference: {error.digest}</p>
             )}
             <button type="button" onClick={reset} className="btn-primary mt-8">
               Try again
