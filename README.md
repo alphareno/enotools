@@ -1,14 +1,14 @@
 # EnoTools
 
-> A modern, all-in-one utility platform for developers, designers, students, and office workers. Free, fast, and privacy-first — everything runs locally in your browser.
+> A modern, all-in-one utility platform for developers, designers, students, and office workers. Free and fast. Tools run locally in your browser and do not upload your input.
 
 ![EnoTools](public/og.png)
 
 ## Features
 
 - **20+ Production-Ready Tools** — QR codes, JSON formatting, regex testing, encoding, hashing, and more
-- **Privacy First** — All processing happens client-side; your data never leaves your browser
-- **Dark Mode** — Beautiful dark/light theme with system preference detection
+- **Local processing** — Tool input is processed client-side and is not uploaded. Third-party ads, when enabled, load in a separate frame
+- **Dark and light themes** — "Tool Inventory" design: HUD style panels, inventory slots, one purple accent
 - **Fast Navigation** — Keyboard-driven search (⌘K), instant tool switching
 - **Responsive Design** — Works perfectly on desktop, tablet, and mobile
 - **SEO Optimized** — Open Graph tags, semantic HTML, structured metadata

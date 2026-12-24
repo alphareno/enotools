@@ -26,7 +26,7 @@ Sumber rencana: `docs/production-plan.md`. Update file ini setelah tiap task.
 | ID | Tugas | Status |
 |----|-------|--------|
 | C1 | Tentukan remote utama | done (GitLab `origin`, GitHub ditunda karena akun pernah suspend) |
-| C2 | Pipeline CI | done (belum di-commit, belum pernah jalan di GitLab) |
+| C2 | Pipeline CI | done (config valid, tapi pipeline pertama gagal: akun GitLab belum terverifikasi identitas. Belum pernah jalan sungguhan) |
 | C3 | Migrasi `next lint`, set `engines.node` | done (belum di-commit) |
 
 ### Fase 3: Hardening
@@ -63,3 +63,18 @@ Keputusan user: deploy dipikirkan di lain hari. Konteks supaya tidak hilang:
 ## Sisa risiko (dari review keamanan)
 
 CSP Report-Only dan `script-src 'unsafe-inline'`, ReDoS Regex Tester, 3 vuln dev-only di `npm audit` penuh, regex timeout (S5) ditunda. Detail di `docs/security-review.md`.
+
+## Redesign: "Tool Inventory" (di luar plan awal, atas permintaan user)
+
+Status: selesai di working tree, belum di-commit (tunggu user bilang "commit").
+
+- Konsep: HUD game. Panel mandiri (dock, navbar, hero, featured, inventory, sidebar, footer) melayang di atas latar pegboard. Judul panel berupa tab di tepi atas. Tool tampil sebagai slot inventory bernomor, dengan 4 slot kosong sebagai tanda katalog bertambah.
+- Aksen: satu warna ungu (mengikuti logo). Dark jadi tampilan utama, light tersedia (kertas hangat).
+- Token: variabel CSS di `src/app/globals.css`, ramp `surface` di `tailwind.config.ts` diganti netral gunmetal, sehingga 20 tool ikut berubah tanpa diedit satu per satu.
+- Font self-host lewat `next/font/local` (Big Shoulders Display, Barlow Semi Condensed, JetBrains Mono). Link Google Fonts dihapus, jadi CSP tidak lagi mengizinkan `fonts.googleapis.com` dan `fonts.gstatic.com` (test baru di `security-headers.test.ts`).
+- Ikon: 20 ikon tool dan glyph UI digambar sendiri di `src/components/icons.tsx` (dipetakan per slug). Lucide masih dipakai di dalam komponen tool.
+- Komponen baru: `Dock`, `Topbar`, `SearchProvider`, `Inventory`, `ToolSlot`, `AdSlot` (placeholder iklan 300x250 dan 728x90, ukuran tetap), `PageHead`, `OpenSearchButton`. Dihapus: `Header.tsx`, `ToolCard.tsx`.
+- Copy: klaim "privacy first / data never leaves" diganti menjadi "tool tidak mengunggah input; iklan dimuat di frame terpisah". Klaim iklan di frame terpisah baru benar setelah iklan sungguhan dipasang lewat iframe. Em dash di teks situs dibersihkan (kecuali peta entity HTML).
+- Verifikasi: `tsc` bersih, lint 0 error (2 warning `<img>` lama), 87 test lulus, build exit 0. Production di port 3100: Lighthouse accessibility 100, best practices 100, SEO 100 di `/`, `/tools`, `/tools/jwt-decoder`. Performance 82 (home), 85 (tools), 90 (jwt), CLS 0, TBT sekitar 600 ms pada throttling mobile. 0 error/warning console termasuk pelanggaran CSP Report-Only di 4 halaman.
+- Poles bagian dalam 20 tool: kelas semantik baru di `globals.css` (`well`, `out`, `seg-group`, `seg-on/off`, `chip-on/off`, `field-label`, `well-title`, `tab-on`), dipasang lewat penggantian string di semua file `src/components/tools/*.tsx`. Kartu bergaris tipis jadi well, kotak output jadi socket, toggle jadi segmented control, tab garis bawah jadi tab chunky, select bawaan browser diberi panah sendiri, emoji diganti ikon gambar, warna biru default (preview CSS tool) jadi ungu. Dicek lewat screenshot semua 20 tool (dark), 3 tool di light, dan state hasil (JWT, JSON tree, Regex match).
+- Sisa: TBT home bisa dikurangi; dua slot iklan masih placeholder dan butuh Privacy Policy, consent, dan pelonggaran CSP saat iklan sungguhan dipasang.
