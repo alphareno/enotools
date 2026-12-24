@@ -64,8 +64,8 @@ export default function UnitConverter() {
             onClick={() => handleCategoryChange(c.name)}
             className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
               category === c.name
-                ? "bg-blue-600 text-white"
-                : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             {c.name}
@@ -78,7 +78,7 @@ export default function UnitConverter() {
         <div className="flex-1 space-y-4">
           {/* From */}
           <div className="space-y-1">
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-200">From</label>
+            <label className="block field-label">From</label>
             <div className="flex gap-2">
               <input
                 type="number"
@@ -116,10 +116,10 @@ export default function UnitConverter() {
 
           {/* To */}
           <div className="space-y-1">
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-200">To</label>
+            <label className="block field-label">To</label>
             <div className="flex gap-2">
               <div className="input-field flex-1 flex items-center font-mono min-h-[42px]">
-                {convertedValue !== null ? formatNumber(convertedValue) : "—"}
+                {convertedValue !== null ? formatNumber(convertedValue) : "-"}
               </div>
               <select
                 value={toUnit}
@@ -143,7 +143,7 @@ export default function UnitConverter() {
 
           {/* Popular Conversions */}
           <div>
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-200 mb-2">
+            <label className="block field-label mb-2">
               Popular Conversions
             </label>
             <div className="flex flex-wrap gap-2">
@@ -156,8 +156,8 @@ export default function UnitConverter() {
                     onClick={() => applyQuickConversion([f, t])}
                     className={`px-3 py-1.5 rounded-lg text-xs transition-colors ${
                       fromUnit === f && toUnit === t
-                        ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-700"
-                        : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700"
+                        ? "chip-on border"
+                        : "seg-off"
                     }`}
                   >
                     {fDef?.abbr} → {tDef?.abbr}
@@ -171,7 +171,7 @@ export default function UnitConverter() {
         {/* Right: Result Display */}
         <div className="flex-1 space-y-4">
           {convertedValue !== null && (
-            <div className="p-6 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-center">
+            <div className="out out-info p-6 text-center">
               <div className="text-sm text-blue-600 dark:text-blue-400 mb-2">
                 {parseFloat(inputValue).toLocaleString("en-US")} {fromDef?.name}
               </div>
@@ -183,8 +183,8 @@ export default function UnitConverter() {
           )}
 
           {/* Conversion Table */}
-          <div className="rounded-lg border border-surface-200 dark:border-surface-700 overflow-hidden">
-            <div className="bg-surface-50 dark:bg-surface-800 px-4 py-2 text-sm font-medium text-surface-700 dark:text-surface-200">
+          <div className="out overflow-hidden">
+            <div className="bg-surface-50 dark:bg-surface-800 px-4 py-2 field-label">
               {fromDef?.abbr} to other {category.toLowerCase()} units
             </div>
             <div className="divide-y divide-surface-200 dark:divide-surface-700 max-h-64 overflow-y-auto">
@@ -216,7 +216,7 @@ export default function UnitConverter() {
                         {u.name} ({u.abbr})
                       </span>
                       <span className="font-mono text-surface-800 dark:text-surface-100">
-                        {result !== null ? formatNumber(result) : "—"}
+                        {result !== null ? formatNumber(result) : "-"}
                       </span>
                     </div>
                   );

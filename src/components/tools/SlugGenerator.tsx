@@ -58,7 +58,7 @@ export default function SlugGenerator() {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+        <label className="block field-label mb-1">
           {batchMode ? "Input (one per line)" : "Input Text"}
         </label>
         <textarea
@@ -75,7 +75,7 @@ export default function SlugGenerator() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Separator
           </label>
           <div className="flex gap-2">
@@ -85,8 +85,8 @@ export default function SlugGenerator() {
                 onClick={() => setOptions({ ...options, separator: sep })}
                 className={`px-4 py-2 rounded-lg text-sm font-mono font-medium border transition-colors ${
                   options.separator === sep
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 border-surface-300 dark:border-surface-600 hover:bg-surface-100 dark:hover:bg-surface-700"
+                    ? "chip-on"
+                    : "chip-off"
                 }`}
               >
                 {sep}
@@ -96,7 +96,7 @@ export default function SlugGenerator() {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Max Length (0 = unlimited)
           </label>
           <input
@@ -111,7 +111,7 @@ export default function SlugGenerator() {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Options
           </label>
           <div className="space-y-1">
@@ -141,7 +141,7 @@ export default function SlugGenerator() {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Generated Slug{batchMode ? "s" : ""}
           </label>
           {slugs.length > 0 && (
@@ -150,7 +150,7 @@ export default function SlugGenerator() {
             </button>
           )}
         </div>
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-4 min-h-[4rem]">
+        <div className="out p-4 min-h-[4rem]">
           {slugs.length > 0 && slugs[0] ? (
             <div className="space-y-2">
               {slugs.map((slug, index) => (
@@ -171,7 +171,7 @@ export default function SlugGenerator() {
               ))}
             </div>
           ) : (
-            <span className="text-surface-400 dark:text-surface-500 italic text-sm">
+            <span className="text-surface-500 dark:text-surface-400 italic text-sm">
               Slug will appear here...
             </span>
           )}
@@ -180,10 +180,10 @@ export default function SlugGenerator() {
 
       {slugs.length > 0 && slugs[0] && !batchMode && (
         <div>
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+          <label className="block field-label mb-1">
             URL Preview
           </label>
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-surface-50 dark:bg-surface-800 p-3">
+          <div className="out out-soft p-3">
             <code className="font-mono text-sm text-blue-600 dark:text-blue-400 break-all">
               https://example.com/blog/{slugs[0]}
             </code>
@@ -192,7 +192,7 @@ export default function SlugGenerator() {
       )}
 
       <div>
-        <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+        <h3 className="field-label mb-2">
           Examples
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -200,7 +200,7 @@ export default function SlugGenerator() {
             <button
               key={index}
               onClick={() => setInput(example.input)}
-              className="text-left rounded-lg border border-surface-300 dark:border-surface-600 p-3 hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
+              className="text-left out p-3 hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
             >
               <div className="text-sm text-surface-700 dark:text-surface-300 font-medium">
                 {example.input}

@@ -142,7 +142,7 @@ export default function HashGenerator() {
 
       {hmacMode && (
         <div>
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+          <label className="block field-label mb-1">
             HMAC Key (SHA-256)
           </label>
           <input
@@ -157,7 +157,7 @@ export default function HashGenerator() {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Input Text
           </label>
           <span className="text-xs text-surface-500 dark:text-surface-400">
@@ -174,7 +174,7 @@ export default function HashGenerator() {
       </div>
 
       {hmacMode && hmacHash && (
-        <div className="rounded-lg border border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-purple-900/30 p-4">
+        <div className="out out-info p-4">
           <div className="flex items-center justify-between mb-1">
             <span className="text-sm font-medium text-purple-800 dark:text-purple-200">
               HMAC-SHA256
@@ -196,10 +196,10 @@ export default function HashGenerator() {
         {hashes.map((h) => (
           <div
             key={h.algorithm}
-            className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-4"
+            className="out p-4"
           >
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+              <span className="field-label">
                 {h.algorithm}
               </span>
               <div className="flex items-center gap-2">
@@ -217,8 +217,8 @@ export default function HashGenerator() {
       </div>
 
       {hashes.length === 0 && (
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-8 text-center">
-          <p className="text-surface-400 dark:text-surface-500 text-sm">
+        <div className="out p-8 text-center">
+          <p className="text-surface-500 dark:text-surface-400 text-sm">
             Enter text above to generate hashes
           </p>
         </div>

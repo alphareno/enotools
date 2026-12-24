@@ -41,7 +41,7 @@ export default function CaseConverter() {
   return (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+        <label className="block field-label mb-1">
           Input Text
         </label>
         <textarea
@@ -56,7 +56,7 @@ export default function CaseConverter() {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+        <label className="block field-label mb-2">
           Select Case
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
@@ -66,8 +66,8 @@ export default function CaseConverter() {
               onClick={() => setSelectedCase(option.type)}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors border ${
                 selectedCase === option.type
-                  ? "bg-blue-600 text-white border-blue-600"
-                  : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 border-surface-300 dark:border-surface-600 hover:bg-surface-100 dark:hover:bg-surface-700"
+                  ? "chip-on"
+                  : "chip-off"
               }`}
             >
               {option.label}
@@ -78,17 +78,17 @@ export default function CaseConverter() {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Output ({CASE_OPTIONS.find((o) => o.type === selectedCase)?.label})
           </label>
           <button onClick={handleCopy} className="btn-secondary text-xs" disabled={!output}>
             Copy
           </button>
         </div>
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-4 min-h-[8rem]">
+        <div className="out p-4 min-h-[8rem]">
           <pre className="font-mono text-sm whitespace-pre-wrap break-words text-surface-900 dark:text-surface-100">
             {output || (
-              <span className="text-surface-400 dark:text-surface-500 italic">
+              <span className="text-surface-500 dark:text-surface-400 italic">
                 Output will appear here...
               </span>
             )}

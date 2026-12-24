@@ -67,27 +67,27 @@ export default function WordCounter() {
   ];
 
   const colorMap: Record<string, string> = {
-    blue: "border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/30",
-    green: "border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/30",
-    teal: "border-teal-300 dark:border-teal-700 bg-teal-50 dark:bg-teal-900/30",
-    purple: "border-purple-300 dark:border-purple-700 bg-purple-50 dark:bg-purple-900/30",
-    pink: "border-pink-300 dark:border-pink-700 bg-pink-50 dark:bg-pink-900/30",
-    orange: "border-orange-300 dark:border-orange-700 bg-orange-50 dark:bg-orange-900/30",
-    indigo: "border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/30",
-    cyan: "border-cyan-300 dark:border-cyan-700 bg-cyan-50 dark:bg-cyan-900/30",
-    amber: "border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/30",
+    blue: "out",
+    green: "out",
+    teal: "out",
+    purple: "out",
+    pink: "out",
+    orange: "out",
+    indigo: "out",
+    cyan: "out",
+    amber: "out",
   };
 
   const textColorMap: Record<string, string> = {
-    blue: "text-blue-800 dark:text-blue-200",
-    green: "text-green-800 dark:text-green-200",
-    teal: "text-teal-800 dark:text-teal-200",
-    purple: "text-purple-800 dark:text-purple-200",
-    pink: "text-pink-800 dark:text-pink-200",
-    orange: "text-orange-800 dark:text-orange-200",
-    indigo: "text-indigo-800 dark:text-indigo-200",
-    cyan: "text-cyan-800 dark:text-cyan-200",
-    amber: "text-amber-800 dark:text-amber-200",
+    blue: "text-[color:var(--text)]",
+    green: "text-[color:var(--text)]",
+    teal: "text-[color:var(--text)]",
+    purple: "text-[color:var(--text)]",
+    pink: "text-[color:var(--text)]",
+    orange: "text-[color:var(--text)]",
+    indigo: "text-[color:var(--text)]",
+    cyan: "text-[color:var(--text)]",
+    amber: "text-[color:var(--text)]",
   };
 
   return (
@@ -129,16 +129,16 @@ export default function WordCounter() {
 
       {text.trim() && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 p-4">
-            <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+          <div className="out p-4">
+            <h3 className="field-label mb-2">
               UPPERCASE
             </h3>
             <p className="text-sm text-surface-600 dark:text-surface-400 font-mono break-words max-h-32 overflow-y-auto">
               {text.toUpperCase()}
             </p>
           </div>
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 p-4">
-            <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+          <div className="out p-4">
+            <h3 className="field-label mb-2">
               lowercase
             </h3>
             <p className="text-sm text-surface-600 dark:text-surface-400 font-mono break-words max-h-32 overflow-y-auto">

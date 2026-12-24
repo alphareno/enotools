@@ -339,11 +339,11 @@ export default function RegexTester() {
   return (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+        <label className="block field-label mb-1">
           Regular Expression
         </label>
         <div className="flex items-center gap-2">
-          <span className="text-surface-400 font-mono text-lg">/</span>
+          <span className="text-surface-500 dark:text-surface-400 font-mono text-lg">/</span>
           <input
             type="text"
             className="input-field flex-1 font-mono"
@@ -352,7 +352,7 @@ export default function RegexTester() {
             placeholder="Enter regex pattern..."
             spellCheck={false}
           />
-          <span className="text-surface-400 font-mono text-lg">/</span>
+          <span className="text-surface-500 dark:text-surface-400 font-mono text-lg">/</span>
           <span className="text-surface-600 dark:text-surface-400 font-mono text-sm min-w-[2rem]">
             {flagString}
           </span>
@@ -381,7 +381,7 @@ export default function RegexTester() {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Test String
           </label>
           <span className="text-xs text-surface-500 dark:text-surface-400">
@@ -398,10 +398,10 @@ export default function RegexTester() {
       </div>
 
       {testString && matches.length > 0 && highlightedText && (
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-4">
-          <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+        <div className="out p-4">
+          <h2 className="field-label mb-2">
             Highlighted Matches
-          </h3>
+          </h2>
           <pre className="text-sm font-mono whitespace-pre-wrap break-all text-surface-900 dark:text-surface-100">
             {highlightedText.map((part, i) =>
               part.highlighted ? (
@@ -420,10 +420,10 @@ export default function RegexTester() {
       )}
 
       {matches.length > 0 && (
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-4">
-          <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+        <div className="out p-4">
+          <h2 className="field-label mb-2">
             Match List
-          </h3>
+          </h2>
           <div className="space-y-1 max-h-48 overflow-y-auto">
             {matches.map((m, i) => (
               <div
@@ -434,9 +434,9 @@ export default function RegexTester() {
                 <span className="font-mono text-green-700 dark:text-green-400 break-all">
                   &quot;{m.match}&quot;
                 </span>
-                <span className="text-surface-400 text-xs">at index {m.index}</span>
+                <span className="text-surface-500 dark:text-surface-400 text-xs">at index {m.index}</span>
                 {m.groups && m.groups.length > 0 && (
-                  <span className="text-surface-400 text-xs">
+                  <span className="text-surface-500 dark:text-surface-400 text-xs">
                     groups: [{m.groups.map((g) => `"${g}"`).join(", ")}]
                   </span>
                 )}
@@ -447,13 +447,13 @@ export default function RegexTester() {
       )}
 
       {pattern && (
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-4">
-          <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+        <div className="out p-4">
+          <h2 className="field-label mb-2">
             Explanation
-          </h3>
+          </h2>
           <div className="space-y-1 max-h-64 overflow-y-auto">
             {explanation.length === 0 ? (
-              <p className="text-sm text-surface-400 italic">No tokens to explain</p>
+              <p className="text-sm text-surface-500 dark:text-surface-400 italic">No tokens to explain</p>
             ) : (
               explanation.map((t, i) => (
                 <div
@@ -472,9 +472,9 @@ export default function RegexTester() {
       )}
 
       <div>
-        <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+        <h2 className="field-label mb-2">
           Common Patterns
-        </h3>
+        </h2>
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((preset) => (
             <button

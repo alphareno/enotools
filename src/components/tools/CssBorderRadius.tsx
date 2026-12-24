@@ -55,7 +55,7 @@ export default function CssBorderRadius() {
   const [linked, setLinked] = useState(true);
   const [unit, setUnit] = useState<"px" | "%">("px");
   const [boxSize, setBoxSize] = useState(240);
-  const [bgColor, setBgColor] = useState("#3b82f6");
+  const [bgColor, setBgColor] = useState("#7f77fb");
   const [dragging, setDragging] = useState<string | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -216,7 +216,7 @@ export default function CssBorderRadius() {
         <div className="flex-1 space-y-4">
           {/* Presets */}
           <div>
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-200 mb-2">
+            <label className="block field-label mb-2">
               Presets
             </label>
             <div className="flex flex-wrap gap-2">
@@ -261,13 +261,12 @@ export default function CssBorderRadius() {
               onClick={() => setLinked(!linked)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors ${
                 linked
-                  ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300"
-                  : "bg-surface-100 dark:bg-surface-800 text-surface-500 dark:text-surface-400"
+                  ? "seg-on"
+                  : "seg-off"
               }`}
               title="Link all corners"
             >
-              <span>{linked ? "🔗" : "🔓"}</span>
-              {linked ? "Linked" : "Unlinked"}
+                            {linked ? "Linked" : "Unlinked"}
             </button>
           </div>
 
@@ -306,7 +305,7 @@ export default function CssBorderRadius() {
 
         {/* Right: Preview & Output */}
         <div className="flex-1 space-y-4">
-          <div className="flex items-center justify-center min-h-[320px] bg-surface-50 dark:bg-surface-900 rounded-xl p-8">
+          <div className="out flex items-center justify-center min-h-[320px] p-8">
             <div
               ref={previewRef}
               className="relative cursor-pointer select-none"
@@ -337,10 +336,10 @@ export default function CssBorderRadius() {
 
           <div className="relative">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-medium text-surface-700 dark:text-surface-200">Generated CSS</span>
+              <span className="field-label">Generated CSS</span>
               <CopyButton text={cssCode} />
             </div>
-            <pre className="bg-surface-900 text-surface-100 p-4 rounded-lg text-sm font-mono overflow-x-auto">
+            <pre className="out p-4 text-sm font-mono overflow-x-auto">
               {cssCode}
             </pre>
           </div>

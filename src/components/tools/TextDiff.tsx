@@ -60,13 +60,13 @@ export default function TextDiff() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex rounded-lg border border-surface-300 dark:border-surface-600 overflow-hidden">
+        <div className="seg-group">
           <button
             onClick={() => setMode("lines")}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               mode === "lines"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             Compare Lines
@@ -75,8 +75,8 @@ export default function TextDiff() {
             onClick={() => setMode("words")}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               mode === "words"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             Compare Words
@@ -95,7 +95,7 @@ export default function TextDiff() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+          <label className="block field-label mb-1">
             Original
           </label>
           <textarea
@@ -106,7 +106,7 @@ export default function TextDiff() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
+          <label className="block field-label mb-1">
             Modified
           </label>
           <textarea
@@ -121,26 +121,26 @@ export default function TextDiff() {
       {hasCompared && (
         <div className="space-y-4">
           <div className="flex flex-wrap gap-4">
-            <div className="rounded-lg border border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/30 px-4 py-2">
+            <div className="out out-ok px-4 py-2">
               <span className="text-sm font-medium text-green-700 dark:text-green-300">
                 Lines Added: {stats.added}
               </span>
             </div>
-            <div className="rounded-lg border border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-900/30 px-4 py-2">
+            <div className="out out-error px-4 py-2">
               <span className="text-sm font-medium text-red-700 dark:text-red-300">
                 Lines Removed: {stats.removed}
               </span>
             </div>
-            <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-surface-50 dark:bg-surface-800 px-4 py-2">
-              <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+            <div className="out out-soft px-4 py-2">
+              <span className="field-label">
                 Lines Unchanged: {stats.unchanged}
               </span>
             </div>
           </div>
 
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 overflow-hidden">
-            <div className="px-4 py-2 border-b border-surface-300 dark:border-surface-600 bg-surface-50 dark:bg-surface-800">
-              <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300">
+          <div className="out overflow-hidden">
+            <div className="out-head">
+              <h3 className="field-label">
                 Diff Result
               </h3>
             </div>
@@ -162,7 +162,7 @@ export default function TextDiff() {
                         : "text-surface-700 dark:text-surface-300"
                     }`}
                   >
-                    <span className="select-none text-surface-400 dark:text-surface-500 mr-2">
+                    <span className="select-none text-surface-500 dark:text-surface-400 mr-2">
                       {prefix}
                     </span>
                     {line}

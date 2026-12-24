@@ -47,7 +47,7 @@ function JsonTreeNode({ keyName, value, isLast, depth }: TreeNodeProps) {
   const isExpandable = isObject || isArray;
 
   const renderValue = (val: unknown): React.ReactNode => {
-    if (val === null) return <span className="text-surface-400 italic">null</span>;
+    if (val === null) return <span className="text-surface-500 dark:text-surface-400 italic">null</span>;
     if (typeof val === "boolean")
       return <span className="text-purple-600 dark:text-purple-400">{String(val)}</span>;
     if (typeof val === "number")
@@ -85,7 +85,7 @@ function JsonTreeNode({ keyName, value, isLast, depth }: TreeNodeProps) {
         style={{ paddingLeft: depth * 20 }}
         onClick={() => setExpanded(!expanded)}
       >
-        <span className="text-surface-400 font-mono text-xs w-4 select-none">
+        <span className="text-surface-500 dark:text-surface-400 font-mono text-xs w-4 select-none">
           {expanded ? "▼" : "▶"}
         </span>
         {keyName !== null && (
@@ -99,7 +99,7 @@ function JsonTreeNode({ keyName, value, isLast, depth }: TreeNodeProps) {
         <span className="text-surface-500 font-mono text-sm">{openBracket}</span>
         {!expanded && (
           <>
-            <span className="text-surface-400 font-mono text-xs">
+            <span className="text-surface-500 dark:text-surface-400 font-mono text-xs">
               {entries.length} {isArray ? "items" : "keys"}
             </span>
             <span className="text-surface-500 font-mono text-sm">{closeBracket}</span>
@@ -119,7 +119,7 @@ function JsonTreeNode({ keyName, value, isLast, depth }: TreeNodeProps) {
             />
           ))}
           <div className="flex items-center gap-1" style={{ paddingLeft: depth * 20 }}>
-            <span className="text-surface-400 font-mono text-xs w-4" />
+            <span className="text-surface-500 dark:text-surface-400 font-mono text-xs w-4" />
             <span className="text-surface-500 font-mono text-sm">{closeBracket}</span>
             {!isLast && <span className="text-surface-500 font-mono text-sm">,</span>}
           </div>
@@ -199,6 +199,7 @@ export default function JsonFormatter() {
         <div className="flex items-center gap-2">
           <label className="text-sm text-surface-700 dark:text-surface-300">Indent:</label>
           <select
+            aria-label="Indent"
             className="input-field text-sm py-1 px-2"
             value={indent}
             onChange={(e) => setIndent(Number(e.target.value) as 2 | 4)}
@@ -211,7 +212,7 @@ export default function JsonFormatter() {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Input JSON
           </label>
           <span className="text-xs text-surface-500 dark:text-surface-400">{charCountInput} chars</span>
@@ -225,25 +226,21 @@ export default function JsonFormatter() {
         />
       </div>
 
-      <div className="flex items-center gap-1 border-b border-surface-200 dark:border-surface-700">
+      <div className="flex flex-wrap items-center gap-2">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-              tab === t.key
-                ? "border-brand-600 text-brand-600 dark:text-brand-400"
-                : "border-transparent text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300"
-            }`}
+            className={`tab ${tab === t.key ? "tab-on" : ""}`}
           >
             {t.label}
           </button>
         ))}
       </div>
 
-      <div className="rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-4 min-h-[12rem]">
+      <div className="out p-4 min-h-[12rem]">
         {!input.trim() ? (
-          <p className="text-surface-400 dark:text-surface-500 italic text-sm">
+          <p className="text-surface-500 dark:text-surface-400 italic text-sm">
             Enter JSON above to see output...
           </p>
         ) : parsed.error ? (

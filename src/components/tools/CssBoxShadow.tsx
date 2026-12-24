@@ -78,7 +78,7 @@ function shadowToCss(shadows: ShadowLayer[]): string {
 export default function CssBoxShadow() {
   const [shadows, setShadows] = useState<ShadowLayer[]>([{ ...defaultShadow }]);
   const [bgColor, setBgColor] = useState("#ffffff");
-  const [boxColor, setBoxColor] = useState("#3b82f6");
+  const [boxColor, setBoxColor] = useState("#7f77fb");
 
   const updateShadow = (index: number, field: keyof ShadowLayer, value: number | string | boolean) => {
     setShadows((prev) =>
@@ -137,7 +137,7 @@ export default function CssBoxShadow() {
         <div className="flex-1 space-y-4">
           {/* Presets */}
           <div>
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-200 mb-2">
+            <label className="block field-label mb-2">
               Presets
             </label>
             <div className="flex flex-wrap gap-2">
@@ -157,10 +157,10 @@ export default function CssBoxShadow() {
           {shadows.map((shadow, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 space-y-3"
+              className="p-4 out bg-white dark:bg-surface-800 space-y-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-surface-700 dark:text-surface-200">
+                <span className="field-label">
                   Shadow {idx + 1}
                 </span>
                 <div className="flex items-center gap-2">
@@ -290,10 +290,10 @@ export default function CssBoxShadow() {
 
           <div className="relative">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-sm font-medium text-surface-700 dark:text-surface-200">Generated CSS</span>
+              <span className="field-label">Generated CSS</span>
               <CopyButton text={cssCode} />
             </div>
-            <pre className="bg-surface-900 text-surface-100 p-4 rounded-lg text-sm font-mono overflow-x-auto">
+            <pre className="out p-4 text-sm font-mono overflow-x-auto">
               {cssCode}
             </pre>
           </div>

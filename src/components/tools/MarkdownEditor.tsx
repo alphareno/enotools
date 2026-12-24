@@ -119,22 +119,22 @@ ${html}
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex rounded-lg border border-surface-300 dark:border-surface-600 overflow-hidden">
+        <div className="seg-group">
           {(["split", "editor", "preview"] as ViewMode[]).map((mode) => (
             <button
               key={mode}
               onClick={() => setViewMode(mode)}
               className={`px-3 py-1.5 text-sm font-medium capitalize transition-colors ${
                 viewMode === mode
-                  ? "bg-blue-600 text-white"
-                  : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                  ? "seg-on"
+                  : "seg-off"
               }`}
             >
               {mode}
             </button>
           ))}
         </div>
-        <div className="flex gap-1 flex-wrap rounded-lg border border-surface-300 dark:border-surface-600 p-1 bg-surface-50 dark:bg-surface-800">
+        <div className="flex gap-1 flex-wrap out p-1 bg-surface-50 dark:bg-surface-800">
           {TOOLBAR_ITEMS.map((item) => (
             <button
               key={item.title}
@@ -160,7 +160,7 @@ ${html}
         }`}
       >
         {(viewMode === "split" || viewMode === "editor") && (
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 overflow-hidden bg-white dark:bg-surface-900 flex">
+          <div className="out overflow-hidden bg-white dark:bg-surface-900 flex">
             <div
               ref={lineNumbersRef}
               className="py-3 px-2 text-right bg-surface-50 dark:bg-surface-800 border-r border-surface-300 dark:border-surface-600 select-none overflow-hidden"
@@ -169,7 +169,7 @@ ${html}
               {Array.from({ length: lineCount }, (_, i) => (
                 <div
                   key={i}
-                  className="text-xs text-surface-400 leading-6 font-mono"
+                  className="text-xs text-surface-500 dark:text-surface-400 leading-6 font-mono"
                 >
                   {i + 1}
                 </div>
@@ -188,9 +188,9 @@ ${html}
         )}
 
         {(viewMode === "split" || viewMode === "preview") && (
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 overflow-hidden bg-white dark:bg-surface-900">
-            <div className="px-4 py-2 border-b border-surface-300 dark:border-surface-600 bg-surface-50 dark:bg-surface-800">
-              <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+          <div className="out overflow-hidden bg-white dark:bg-surface-900">
+            <div className="out-head">
+              <span className="field-label">
                 Preview
               </span>
             </div>

@@ -132,12 +132,12 @@ export default function QrCodeGenerator() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Controls */}
       <div className="space-y-5">
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6 space-y-5">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
+        <div className="well p-6 space-y-5">
+          <h2 className="well-title well-title-lg">
             Content
           </h2>
           <div>
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
+            <label className="block field-label mb-1.5">
               Text or URL
             </label>
             <input
@@ -150,24 +150,26 @@ export default function QrCodeGenerator() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6 space-y-5">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
+        <div className="well p-6 space-y-5">
+          <h2 className="well-title well-title-lg">
             Appearance
           </h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
+              <label className="block field-label mb-1.5">
                 Foreground
               </label>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
+                  aria-label="Foreground color picker"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
                   className="h-10 w-10 rounded-lg cursor-pointer border border-surface-200 dark:border-surface-700"
                 />
                 <input
                   type="text"
+                  aria-label="Foreground color hex"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
                   className="input-field font-mono text-sm"
@@ -175,18 +177,20 @@ export default function QrCodeGenerator() {
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
+              <label className="block field-label mb-1.5">
                 Background
               </label>
               <div className="flex items-center gap-2">
                 <input
                   type="color"
+                  aria-label="Background color picker"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
                   className="h-10 w-10 rounded-lg cursor-pointer border border-surface-200 dark:border-surface-700"
                 />
                 <input
                   type="text"
+                  aria-label="Background color hex"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
                   className="input-field font-mono text-sm"
@@ -196,11 +200,12 @@ export default function QrCodeGenerator() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
+            <label className="block field-label mb-1.5">
               Size: {size}px
             </label>
             <input
               type="range"
+              aria-label="QR size in pixels"
               min={128}
               max={512}
               step={16}
@@ -215,7 +220,7 @@ export default function QrCodeGenerator() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
+            <label className="block field-label mb-1.5">
               Error Correction
             </label>
             <div className="grid grid-cols-4 gap-2">
@@ -225,12 +230,12 @@ export default function QrCodeGenerator() {
                   onClick={() => setErrorLevel(level)}
                   className={`rounded-lg px-3 py-2 text-sm font-medium transition-all ${
                     errorLevel === level
-                      ? "bg-brand-600 text-white"
-                      : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700"
+                      ? "seg-on"
+                      : "seg-off"
                   }`}
                 >
                   {level}
-                  <span className="block text-xs opacity-70">
+                  <span className="block text-xs">
                     {level === "L"
                       ? "~7%"
                       : level === "M"
@@ -245,8 +250,8 @@ export default function QrCodeGenerator() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
+        <div className="well p-6 space-y-4">
+          <h2 className="well-title well-title-lg">
             Logo Overlay
           </h2>
           <div>
@@ -273,11 +278,12 @@ export default function QrCodeGenerator() {
           {logoDataUrl && (
             <div className="space-y-3">
               <div>
-                <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
+                <label className="block field-label mb-1.5">
                   Logo Size: {logoSize}%
                 </label>
                 <input
                   type="range"
+                  aria-label="Logo size percent"
                   min={10}
                   max={40}
                   value={logoSize}
@@ -295,11 +301,11 @@ export default function QrCodeGenerator() {
 
       {/* Preview */}
       <div className="space-y-5">
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-4">
+        <div className="well p-6">
+          <h2 className="well-title well-title-lg mb-4">
             Preview
           </h2>
-          <div className="flex items-center justify-center p-8 rounded-xl bg-surface-50 dark:bg-surface-800 min-h-[300px]">
+          <div className="out flex items-center justify-center p-8 min-h-[300px]">
             {dataUrl ? (
               <img
                 src={dataUrl}
@@ -308,7 +314,7 @@ export default function QrCodeGenerator() {
                 style={{ width: Math.min(size, 400) }}
               />
             ) : (
-              <p className="text-surface-400 dark:text-surface-500 text-sm">
+              <p className="text-surface-500 dark:text-surface-400 text-sm">
                 Enter text to generate QR code
               </p>
             )}
@@ -316,8 +322,8 @@ export default function QrCodeGenerator() {
           <canvas ref={canvasRef} className="hidden" />
         </div>
 
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6 space-y-4">
-          <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
+        <div className="well p-6 space-y-4">
+          <h2 className="well-title well-title-lg">
             Export
           </h2>
           <div className="grid grid-cols-2 gap-3">

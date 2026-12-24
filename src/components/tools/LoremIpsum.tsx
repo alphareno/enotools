@@ -115,7 +115,7 @@ export default function LoremIpsum() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Paragraphs
           </label>
           <input
@@ -131,7 +131,7 @@ export default function LoremIpsum() {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Sentences per paragraph
           </label>
           <input
@@ -149,7 +149,7 @@ export default function LoremIpsum() {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Min words per sentence
           </label>
           <input
@@ -163,7 +163,7 @@ export default function LoremIpsum() {
         </div>
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Max words per sentence
           </label>
           <input
@@ -180,13 +180,13 @@ export default function LoremIpsum() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex rounded-lg border border-surface-300 dark:border-surface-600 overflow-hidden">
+        <div className="seg-group">
           <button
             onClick={() => setVariant("lorem")}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               variant === "lorem"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             Classic Lorem
@@ -195,8 +195,8 @@ export default function LoremIpsum() {
             onClick={() => setVariant("hipster")}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               variant === "hipster"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             Hipster Ipsum
@@ -224,7 +224,7 @@ export default function LoremIpsum() {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Output
           </label>
           <div className="flex items-center gap-3">

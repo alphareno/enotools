@@ -54,19 +54,19 @@ export default function UrlEncoderDecoder() {
   return (
     <div className="space-y-6">
       {/* Mode selector */}
-      <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+      <div className="well p-6">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+            <span className="field-label">
               Encoding:
             </span>
-            <div className="flex rounded-lg border border-surface-200 dark:border-surface-700 overflow-hidden">
+            <div className="seg-group">
               <button
                 onClick={() => setMode("component")}
                 className={`px-4 py-2 text-sm font-medium transition-all ${
                   mode === "component"
-                    ? "bg-brand-600 text-white"
-                    : "bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
+                    ? "seg-on"
+                    : "seg-off"
                 }`}
               >
                 Component
@@ -75,8 +75,8 @@ export default function UrlEncoderDecoder() {
                 onClick={() => setMode("uri")}
                 className={`px-4 py-2 text-sm font-medium transition-all ${
                   mode === "uri"
-                    ? "bg-brand-600 text-white"
-                    : "bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
+                    ? "seg-on"
+                    : "seg-off"
                 }`}
               >
                 Full URI
@@ -85,16 +85,16 @@ export default function UrlEncoderDecoder() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+            <span className="field-label">
               Direction:
             </span>
-            <div className="flex rounded-lg border border-surface-200 dark:border-surface-700 overflow-hidden">
+            <div className="seg-group">
               <button
                 onClick={() => setDirection("encode")}
                 className={`px-4 py-2 text-sm font-medium transition-all ${
                   direction === "encode"
-                    ? "bg-brand-600 text-white"
-                    : "bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
+                    ? "seg-on"
+                    : "seg-off"
                 }`}
               >
                 Encode
@@ -103,8 +103,8 @@ export default function UrlEncoderDecoder() {
                 onClick={() => setDirection("decode")}
                 className={`px-4 py-2 text-sm font-medium transition-all ${
                   direction === "decode"
-                    ? "bg-brand-600 text-white"
-                    : "bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
+                    ? "seg-on"
+                    : "seg-off"
                 }`}
               >
                 Decode
@@ -122,9 +122,9 @@ export default function UrlEncoderDecoder() {
 
       {/* Input / Output */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+        <div className="well p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
+            <h2 className="well-title">
               Input
             </h2>
             <button
@@ -151,9 +151,9 @@ export default function UrlEncoderDecoder() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+        <div className="well p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
+            <h2 className="well-title">
               Output
             </h2>
             <CopyButton text={output} />
@@ -181,8 +181,8 @@ export default function UrlEncoderDecoder() {
       </div>
 
       {/* Quick examples */}
-      <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
-        <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-3">
+      <div className="well p-6">
+        <h2 className="well-title mb-3">
           Quick Examples
         </h2>
         <div className="flex flex-wrap gap-2">

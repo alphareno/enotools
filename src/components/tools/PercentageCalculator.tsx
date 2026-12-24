@@ -144,8 +144,8 @@ export default function PercentageCalculator() {
             }}
             className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
               mode === m.key
-                ? "bg-blue-600 text-white"
-                : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             {m.label}
@@ -158,7 +158,7 @@ export default function PercentageCalculator() {
         <div className="flex-1 space-y-4">
           <div className="space-y-3">
             <div>
-              <label className="block text-sm font-medium text-surface-700 dark:text-surface-200 mb-1">
+              <label className="block field-label mb-1">
                 {labels.x}
               </label>
               <input
@@ -170,7 +170,7 @@ export default function PercentageCalculator() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-surface-700 dark:text-surface-200 mb-1">
+              <label className="block field-label mb-1">
                 {labels.y}
               </label>
               <input
@@ -194,7 +194,7 @@ export default function PercentageCalculator() {
         <div className="flex-1 space-y-4">
           {result ? (
             <>
-              <div className="p-6 rounded-xl bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-center">
+              <div className="out out-info p-6 text-center">
                 <div className="text-sm text-blue-600 dark:text-blue-400 mb-1">Result</div>
                 <div className="text-3xl font-bold text-blue-800 dark:text-blue-200 font-mono">
                   {result.display}
@@ -207,7 +207,7 @@ export default function PercentageCalculator() {
               </div>
             </>
           ) : (
-            <div className="flex items-center justify-center h-40 text-surface-400 dark:text-surface-500 border border-dashed border-surface-300 dark:border-surface-600 rounded-xl">
+            <div className="flex items-center justify-center h-40 text-surface-500 dark:text-surface-400 border-2 border-dashed border-[color:var(--line)] rounded-xl">
               Enter values to see the result
             </div>
           )}
@@ -218,7 +218,7 @@ export default function PercentageCalculator() {
       {history.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-medium text-surface-700 dark:text-surface-200">History</h3>
+            <h3 className="field-label">History</h3>
             <button
               onClick={() => setHistory([])}
               className="text-xs text-red-500 hover:text-red-600"

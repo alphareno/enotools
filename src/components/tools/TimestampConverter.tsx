@@ -129,13 +129,13 @@ export default function TimestampConverter() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex rounded-lg border border-surface-300 dark:border-surface-600 overflow-hidden">
+        <div className="seg-group">
           <button
             onClick={() => setMode("timestampToDate")}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               mode === "timestampToDate"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             Timestamp &rarr; Date
@@ -144,8 +144,8 @@ export default function TimestampConverter() {
             onClick={() => setMode("dateToTimestamp")}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               mode === "dateToTimestamp"
-                ? "bg-blue-600 text-white"
-                : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-700"
+                ? "seg-on"
+                : "seg-off"
             }`}
           >
             Date &rarr; Timestamp
@@ -167,7 +167,7 @@ export default function TimestampConverter() {
         {mode === "timestampToDate" ? (
           <>
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+              <label className="block field-label">
                 Unix Timestamp
               </label>
               <input
@@ -179,7 +179,7 @@ export default function TimestampConverter() {
               />
             </div>
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+              <label className="block field-label">
                 Unit
               </label>
               <div className="flex gap-2">
@@ -187,8 +187,8 @@ export default function TimestampConverter() {
                   onClick={() => setUnit("seconds")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
                     unit === "seconds"
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 border-surface-300 dark:border-surface-600 hover:bg-surface-100 dark:hover:bg-surface-700"
+                      ? "chip-on"
+                      : "chip-off"
                   }`}
                 >
                   Seconds
@@ -197,8 +197,8 @@ export default function TimestampConverter() {
                   onClick={() => setUnit("milliseconds")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${
                     unit === "milliseconds"
-                      ? "bg-blue-600 text-white border-blue-600"
-                      : "bg-white dark:bg-surface-800 text-surface-700 dark:text-surface-300 border-surface-300 dark:border-surface-600 hover:bg-surface-100 dark:hover:bg-surface-700"
+                      ? "chip-on"
+                      : "chip-off"
                   }`}
                 >
                   Milliseconds
@@ -208,7 +208,7 @@ export default function TimestampConverter() {
           </>
         ) : (
           <div className="space-y-2 sm:col-span-2 lg:col-span-1">
-            <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+            <label className="block field-label">
               Date &amp; Time
             </label>
             <input
@@ -222,7 +222,7 @@ export default function TimestampConverter() {
         )}
 
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">
+          <label className="block field-label">
             Timezone
           </label>
           <select
@@ -246,7 +246,7 @@ export default function TimestampConverter() {
       </div>
 
       {autoRefresh && (
-        <div className="rounded-lg border border-blue-300 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/30 p-3">
+        <div className="out out-info p-3">
           <p className="text-sm text-blue-800 dark:text-blue-200 font-mono">
             Now: {currentNow.toISOString()}
           </p>
@@ -255,10 +255,10 @@ export default function TimestampConverter() {
 
       {formats.length > 0 ? (
         <div className="space-y-2">
-          <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300">
+          <h3 className="field-label">
             Converted Formats
           </h3>
-          <div className="rounded-lg border border-surface-300 dark:border-surface-600 divide-y divide-surface-200 dark:divide-surface-700 overflow-hidden">
+          <div className="out divide-y divide-surface-200 dark:divide-surface-700 overflow-hidden">
             {formats.map((f) => (
               <div
                 key={f.label}
@@ -276,8 +276,8 @@ export default function TimestampConverter() {
           </div>
         </div>
       ) : (
-        <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-900 p-8 text-center">
-          <p className="text-surface-400 dark:text-surface-500 text-sm">
+        <div className="out p-8 text-center">
+          <p className="text-surface-500 dark:text-surface-400 text-sm">
             {mode === "timestampToDate"
               ? "Enter a Unix timestamp above to convert"
               : "Select a date and time above to convert"}
@@ -285,8 +285,8 @@ export default function TimestampConverter() {
         </div>
       )}
 
-      <div className="rounded-lg border border-surface-300 dark:border-surface-600 bg-surface-50 dark:bg-surface-800/50 p-4">
-        <h3 className="text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
+      <div className="out out-soft p-4">
+        <h3 className="field-label mb-2">
           About Unix Epoch
         </h3>
         <p className="text-sm text-surface-600 dark:text-surface-400">

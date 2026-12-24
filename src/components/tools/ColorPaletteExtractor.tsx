@@ -2,7 +2,9 @@
 
 import { useState, useRef, useCallback } from "react";
 import { fileTooLargeMessage } from "@/lib/limits";
+import { X } from "lucide-react";
 import { CopyButton } from "@/components/CopyButton";
+import { Icon } from "@/components/icons";
 
 interface ExtractedColor {
   hex: string;
@@ -279,15 +281,15 @@ export default function ColorPaletteExtractor() {
               onClick={() => fileInputRef.current?.click()}
               className={`border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-colors ${
                 isDragging
-                  ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
+                  ? "border-brand-500 bg-brand-500/10"
                   : "border-surface-300 dark:border-surface-600 hover:border-surface-400 dark:hover:border-surface-500"
               }`}
             >
-              <div className="text-4xl mb-3">🖼️</div>
+              <Icon name="color-palette-extractor" className="mx-auto mb-3 text-5xl text-[color:var(--muted)]" />
               <p className="text-surface-600 dark:text-surface-300 font-medium">
                 Drop an image here or click to upload
               </p>
-              <p className="text-sm text-surface-400 dark:text-surface-500 mt-1">
+              <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
                 PNG, JPG, WEBP, GIF
               </p>
             </div>
@@ -300,10 +302,11 @@ export default function ColorPaletteExtractor() {
               />
               <button
                 onClick={clear}
-                className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition-colors text-sm"
+                className="btn-secondary absolute right-2 top-2 !min-h-0 h-9 w-9 !px-0"
                 title="Clear and re-upload"
+                aria-label="Clear and re-upload"
               >
-                ✕
+                <X className="h-4 w-4" />
               </button>
             </div>
           )}
@@ -400,7 +403,7 @@ export default function ColorPaletteExtractor() {
                 {colors.map((c) => (
                   <div
                     key={c.hex}
-                    className="flex items-center gap-3 p-3 rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 cursor-pointer hover:border-surface-300 dark:hover:border-surface-600 transition-colors"
+                    className="flex items-center gap-3 p-3 out bg-white dark:bg-surface-800 cursor-pointer hover:border-surface-300 dark:hover:border-surface-600 transition-colors"
                     onClick={() => copyHex(c.hex)}
                   >
                     <div
@@ -439,7 +442,7 @@ export default function ColorPaletteExtractor() {
               </div>
             </>
           ) : (
-            <div className="flex items-center justify-center h-64 text-surface-400 dark:text-surface-500 border border-dashed border-surface-300 dark:border-surface-600 rounded-xl">
+            <div className="flex items-center justify-center h-64 text-surface-500 dark:text-surface-400 border-2 border-dashed border-[color:var(--line)] rounded-xl">
               <p>Upload an image to extract its color palette</p>
             </div>
           )}

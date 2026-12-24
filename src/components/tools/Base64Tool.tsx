@@ -79,13 +79,13 @@ export default function Base64Tool() {
   return (
     <div className="space-y-6">
       {/* Options */}
-      <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+      <div className="well p-6">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+            <span className="field-label">
               Direction:
             </span>
-            <div className="flex rounded-lg border border-surface-200 dark:border-surface-700 overflow-hidden">
+            <div className="seg-group">
               <button
                 onClick={() => {
                   setDirection("encode");
@@ -93,8 +93,8 @@ export default function Base64Tool() {
                 }}
                 className={`px-4 py-2 text-sm font-medium transition-all ${
                   direction === "encode"
-                    ? "bg-brand-600 text-white"
-                    : "bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
+                    ? "seg-on"
+                    : "seg-off"
                 }`}
               >
                 Encode
@@ -106,8 +106,8 @@ export default function Base64Tool() {
                 }}
                 className={`px-4 py-2 text-sm font-medium transition-all ${
                   direction === "decode"
-                    ? "bg-brand-600 text-white"
-                    : "bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
+                    ? "seg-on"
+                    : "seg-off"
                 }`}
               >
                 Decode
@@ -122,7 +122,7 @@ export default function Base64Tool() {
               onChange={(e) => setUrlSafe(e.target.checked)}
               className="rounded border-surface-300 dark:border-surface-600 text-brand-600 focus:ring-brand-500"
             />
-            <span className="text-sm font-medium text-surface-700 dark:text-surface-300">
+            <span className="field-label">
               URL-safe Base64
             </span>
           </label>
@@ -158,9 +158,9 @@ export default function Base64Tool() {
 
       {/* Input / Output */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+        <div className="well p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
+            <h2 className="well-title">
               Input
             </h2>
             <button
@@ -190,9 +190,9 @@ export default function Base64Tool() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+        <div className="well p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
+            <h2 className="well-title">
               Output
             </h2>
             <CopyButton text={output} />
@@ -215,7 +215,7 @@ export default function Base64Tool() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-4">
+        <div className="out out-error p-4">
           <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
         </div>
       )}
@@ -229,8 +229,8 @@ export default function Base64Tool() {
       </div>
 
       {/* Info */}
-      <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
-        <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-3">
+      <div className="well p-6">
+        <h2 className="well-title mb-3">
           About Base64
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-surface-600 dark:text-surface-400">

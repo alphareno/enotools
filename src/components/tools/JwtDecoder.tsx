@@ -32,7 +32,7 @@ function getExpirationStatus(payload: Record<string, unknown>): {
     return {
       status: "no-exp",
       message: "No expiration claim (exp) found",
-      icon: <Clock className="h-4 w-4 text-surface-400" />,
+      icon: <Clock className="h-4 w-4 text-surface-500 dark:text-surface-400" />,
     };
   }
 
@@ -132,9 +132,9 @@ export default function JwtDecoder() {
   return (
     <div className="space-y-6">
       {/* Input */}
-      <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
+      <div className="well p-6">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100">
+          <h2 className="well-title">
             JWT Token
           </h2>
           <div className="flex items-center gap-2">
@@ -165,12 +165,12 @@ export default function JwtDecoder() {
         {token.trim() && (
           <div className="mt-3">
             {parts.error ? (
-              <div className="flex items-start gap-2 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-3">
+              <div className="flex items-start gap-2 out out-error p-3">
                 <AlertCircle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
                 <p className="text-sm text-red-600 dark:text-red-400">{parts.error}</p>
               </div>
             ) : parts.isValid ? (
-              <div className="flex items-center gap-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 p-3">
+              <div className="flex items-center gap-2 out out-ok p-3">
                 <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0" />
                 <p className="text-sm text-emerald-600 dark:text-emerald-400">
                   Valid JWT structure detected
@@ -186,9 +186,9 @@ export default function JwtDecoder() {
         <div
           className={`rounded-2xl border p-4 flex items-center gap-3 ${
             expStatus.status === "expired"
-              ? "border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20"
+              ? "well-error"
               : expStatus.status === "valid"
-              ? "border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20"
+              ? "well-ok"
               : "border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900"
           }`}
         >
@@ -212,30 +212,30 @@ export default function JwtDecoder() {
         <>
           {/* Known claims */}
           {knownClaims.length > 0 && (
-            <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
-              <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-4">
+            <div className="well p-6">
+              <h2 className="well-title mb-4">
                 Key Claims
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {knownClaims.map((claim) => (
                   <div
                     key={claim.key}
-                    className="rounded-xl bg-surface-50 dark:bg-surface-800 p-3"
+                    className="out p-3"
                   >
                     <div className="flex items-center gap-2 mb-1">
                       {claim.key === "sub" ? (
-                        <User className="h-3.5 w-3.5 text-surface-400" />
+                        <User className="h-3.5 w-3.5 text-surface-500 dark:text-surface-400" />
                       ) : claim.key === "iss" ? (
-                        <Building className="h-3.5 w-3.5 text-surface-400" />
+                        <Building className="h-3.5 w-3.5 text-surface-500 dark:text-surface-400" />
                       ) : claim.key === "alg" || claim.key === "kid" ? (
-                        <Key className="h-3.5 w-3.5 text-surface-400" />
+                        <Key className="h-3.5 w-3.5 text-surface-500 dark:text-surface-400" />
                       ) : (
-                        <Shield className="h-3.5 w-3.5 text-surface-400" />
+                        <Shield className="h-3.5 w-3.5 text-surface-500 dark:text-surface-400" />
                       )}
                       <span className="text-xs font-medium text-surface-500 dark:text-surface-400">
                         {claim.name}
                       </span>
-                      <span className="text-xs font-mono text-surface-400 dark:text-surface-500">
+                      <span className="text-xs font-mono text-surface-500 dark:text-surface-400">
                         ({claim.key})
                       </span>
                     </div>
@@ -255,7 +255,7 @@ export default function JwtDecoder() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Header - Blue */}
-            <div className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-surface-900 p-6">
+            <div className="well well-info p-6">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-blue-500" />
@@ -265,7 +265,7 @@ export default function JwtDecoder() {
                 </div>
                 <CopyButton text={headerJson} />
               </div>
-              <div className="rounded-xl bg-surface-50 dark:bg-surface-800 p-4 overflow-x-auto">
+              <div className="out p-4 overflow-x-auto">
                 <pre
                   className="text-xs font-mono whitespace-pre-wrap break-all"
                   dangerouslySetInnerHTML={{ __html: headerHighlighted }}
@@ -282,7 +282,7 @@ export default function JwtDecoder() {
             </div>
 
             {/* Payload - Green */}
-            <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-surface-900 p-6">
+            <div className="well well-ok p-6">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -292,7 +292,7 @@ export default function JwtDecoder() {
                 </div>
                 <CopyButton text={payloadJson} />
               </div>
-              <div className="rounded-xl bg-surface-50 dark:bg-surface-800 p-4 overflow-x-auto">
+              <div className="out p-4 overflow-x-auto">
                 <pre
                   className="text-xs font-mono whitespace-pre-wrap break-all"
                   dangerouslySetInnerHTML={{ __html: payloadHighlighted }}
@@ -309,7 +309,7 @@ export default function JwtDecoder() {
             </div>
 
             {/* Signature - Red */}
-            <div className="rounded-2xl border border-red-200 dark:border-red-800 bg-white dark:bg-surface-900 p-6">
+            <div className="well well-error p-6">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-red-500" />
@@ -319,12 +319,12 @@ export default function JwtDecoder() {
                 </div>
                 <CopyButton text={parts.signature} />
               </div>
-              <div className="rounded-xl bg-surface-50 dark:bg-surface-800 p-4">
+              <div className="out p-4">
                 <p className="text-xs font-mono text-surface-600 dark:text-surface-300 break-all">
                   {parts.signature}
                 </p>
               </div>
-              <div className="mt-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3">
+              <div className="mt-4 out out-info p-3">
                 <p className="text-xs text-amber-700 dark:text-amber-400">
                   <strong>Note:</strong> Signature verification requires the secret key or
                   public key. This tool only decodes the JWT; it does not verify signatures.
@@ -334,20 +334,20 @@ export default function JwtDecoder() {
           </div>
 
           {/* Full token breakdown */}
-          <div className="rounded-2xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 p-6">
-            <h2 className="text-sm font-semibold text-surface-900 dark:text-surface-100 mb-3">
+          <div className="well p-6">
+            <h2 className="well-title mb-3">
               Token Breakdown
             </h2>
-            <div className="rounded-xl bg-surface-50 dark:bg-surface-800 p-4 overflow-x-auto">
+            <div className="out p-4 overflow-x-auto">
               <p className="text-xs font-mono break-all leading-relaxed">
                 <span className="text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-1 rounded">
                   {parts.headerRaw}
                 </span>
-                <span className="text-surface-400">.</span>
+                <span className="text-surface-500 dark:text-surface-400">.</span>
                 <span className="text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-1 rounded">
                   {parts.payloadRaw}
                 </span>
-                <span className="text-surface-400">.</span>
+                <span className="text-surface-500 dark:text-surface-400">.</span>
                 <span className="text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 px-1 rounded">
                   {parts.signatureRaw}
                 </span>
